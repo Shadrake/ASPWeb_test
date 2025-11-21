@@ -31,7 +31,15 @@ namespace ASPWeb
                 return;
             }
 
-            lblStatus.InnerText = $"Usuario '{usuario}' ha iniciado sesión.";
+            else if (usuario == "admin" && contrasena == "pass1234")
+            {
+                lblStatus.InnerText = $"Usuario '{usuario}' ha iniciado sesión.";
+            }
+
+            else
+            {
+                lblStatus.InnerText = "Usuario o contraseña incorrectos.";
+            }
         }
     }
 }

@@ -1,63 +1,28 @@
-﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="LogIn.aspx.cs" Inherits="ASPWeb.LogIn" %>
+﻿<%@ Page Title="Log In" Language="C#" MasterPageFile="~/Site.Master"
+    AutoEventWireup="true" CodeBehind="LogIn.aspx.cs" Inherits="ASPWeb.LogIn" %>
 
-<!DOCTYPE html>
+<asp:Content ID="Content1" ContentPlaceHolderID="MainContent" runat="server">
+    <h1 id="aspnetTitle"> <%=Session["Usuario"] != null ? $"El usuario es '{Session["Usuario"]}" : "" %></h1>
 
-<html xmlns="http://www.w3.org/1999/xhtml">
-<head runat="server">
-    <title></title>
-    <style type="text/css">
+    <h2>INICIA SESIÓN</h2>
 
+    <p>Nombre de usuario:
+        <input id="txtUsername" type="text" runat="server" />
+    </p>
 
-p {
-  margin-top: 0;
-  margin-bottom: 1rem;
-}
+    <p>Contraseña:
+        <input id="txtPassword" type="password" runat="server" />
+    </p>
 
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
+    <p>
+        <asp:Button ID="btnLogIn" runat="server" 
+                    BackColor="#99CCFF"
+                    OnClick="btnLogIn_Click"
+                    Text="Iniciar Sesión" />
+    </p>
 
-input,
-select,
-textarea {
-    max-width: 280px;
-    width: 237px;
-}
+    <p id="lblStatus" runat="server">
+        Estado de sesión: Desconectado
+    </p>
 
-input,
-button,
-select,
-optgroup,
-textarea {
-  margin: 0;
-  font-family: inherit;
-  font-size: inherit;
-  line-height: inherit;
-}
-
-button,
-[type=button],
-[type=reset],
-[type=submit] {
-  -webkit-appearance: button;
-}
-    </style>
-</head>
-<body>
-    <form id="form1" runat="server">
-        <div>
-            <p id="lblLogIn">INICIA SESIÓN</p>
-            <p id="LblUsername">Nombre de usuario: <input id="txtUsername" type="text" runat="server" /></p>
-            <p id="lblPassword">Contraseña:
-                <input id="txtPassword" type="text" runat="server"/></p>
-            <p>
-                <asp:Button ID="btnLogIn" runat="server" BackColor="#99CCFF" OnClick="btnLogIn_Click" Text="Iniciar Sesión" />
-            </p>
-            <p id="lblStatus" runat="server">
-                Estado de sersión: Desconectado </p>
-        </div>
-    </form>
-</body>
-</html>
+</asp:Content>
